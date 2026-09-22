@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEMAR BUILDING GROUP — Kelajak Shaharlarini Qilamiz | Arxitektura & Qurilish</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <meta name="description" content="O'zbekistondagi premium toifadagi bosh pudratchi muhandislik va arxitektura konsorsiumi. 15+ yillik tajriba, 9 ballik seysmik bardoshlilik va 4D BIM texnologiyalari.">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Standalone Custom Design System -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-[#07080b] text-slate-100 antialiased selection:bg-amber-400 selection:text-black">
+
+  <!-- Filmic Grain Noise -->
+  <div class="film-grain"></div>
+
+  <!-- Custom Cursor Elements (Desktop) -->
+  <div id="cursorDot" class="custom-cursor-dot hidden lg:block"></div>
+  <div id="cursorRing" class="custom-cursor-ring hidden lg:block"></div>
+
+  <!-- ===================================================================
+       1. TOP FLOATING NAVIGATION BAR (Appears only after video completes)
+       =================================================================== -->
+  <header id="mainNavbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-700 -translate-y-full px-4 sm:px-8 py-4">
+    <div class="max-w-7xl mx-auto glass-panel rounded-full px-6 py-3 flex items-center justify-between shadow-2xl border border-white/10">
+      
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <img src="assets/images/memar-logo.png" alt="MEMAR BUILDING GROUP" class="w-10 h-10 rounded-full shadow-lg border border-emerald-500/50 group-hover:scale-105 transition-transform duration-300">
+        <div>
+          <span class="font-luxury font-black text-lg tracking-widest text-white block leading-none">MEMAR</span>
+          <span class="font-mono text-[9px] tracking-[0.22em] text-emerald-400 uppercase font-semibold">BUILDING GROUP</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#about" data-i18n="nav_about" class="hover:text-amber-400 transition-colors">Biz haqimizda</a>
+        <a href="#projects" data-i18n="nav_projects" class="hover:text-amber-400 transition-colors">Loyihalar</a>
+        <a href="#calculator" data-i18n="nav_calc" class="hover:text-amber-400 transition-colors">Kalkulyator</a>
+        <a href="#liveCam" data-i18n="nav_cam" class="hover:text-amber-400 transition-colors">Jonli Kamera</a>
+        <a href="#technologies" data-i18n="nav_tech" class="hover:text-amber-400 transition-colors">Texnologiyalar</a>
+        <a href="#contact" data-i18n="nav_contact" class="hover:text-amber-400 transition-colors">Bog'lanish</a>
+      </nav>
+
+      <!-- Right Controls: Language & Action CTA -->
+      <div class="flex items-center gap-4">
+        <!-- Language Switcher -->
+        <div class="flex items-center gap-1.5 text-xs font-mono bg-white/5 border border-white/10 rounded-full px-2.5 py-1">
+          <button class="lang-btn text-amber-400 font-bold px-1 transition-colors" data-lang="uz">UZ</button>
+          <span class="text-slate-600">/</span>
+          <button class="lang-btn text-slate-400 hover:text-white px-1 transition-colors" data-lang="ru">RU</button>
+          <span class="text-slate-600">/</span>
+          <button class="lang-btn text-slate-400 hover:text-white px-1 transition-colors" data-lang="en">EN</button>
+        </div>
+
+        <!-- Consultation CTA -->
+        <a href="#contact" class="btn-luxury px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider hidden sm:inline-flex items-center gap-2 shadow-lg">
+          <span data-i18n="nav_cta">Loyiha Boshlash</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       2. HERO SECTION — PURE FULLSCREEN VIDEO ON ARRIVAL!
+       =================================================================== -->
+  <section id="hero" class="relative">
+    
+    <!-- Video Container (PC: 16:9 Landscape / Mobile: 9:16 Portrait) -->
+    <div class="hero-video-container">
+      <!-- PC / Desktop Version (1920x1080 Widescreen) -->
+      <video id="heroVideoDesktop" class="hero-video-desktop hidden md:block" autoplay muted playsinline poster="assets/images/hero-desktop-poster.jpg">
+        <source src="assets/videos/hero-desktop.mp4" type="video/mp4">
+      </video>
+
+      <!-- Mobile / Smartphone Version (1080x1920 Vertical) -->
+      <video id="heroVideoMobile" class="hero-video-mobile block md:hidden" autoplay muted playsinline poster="assets/images/hero-poster.jpg">
+        <source src="assets/videos/hero.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- Gradient scrim overlay -->
+    <div class="hero-vignette"></div>
+
+    <!-- Minimalist Controls in top corner (Non-distracting) -->
+    <div class="hero-top-controls">
+      <!-- Audio Toggle -->
+      <button id="audioToggleBtn" class="btn-outline-glass px-3.5 py-1.5 rounded-full text-xs font-mono flex items-center gap-2">
+        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+        <span id="audioStatusText" class="hidden sm:inline">SOUND: OFF</span>
+      </button>
+
+      <!-- Skip Intro Button -->
+      <button id="skipIntroBtn" class="btn-outline-glass px-3.5 py-1.5 rounded-full text-xs font-mono flex items-center gap-1.5">
+        <span data-i18n="hero_skip">O'tkazib yuborish</span>
+        <i data-lucide="fast-forward" class="w-3 h-3 text-amber-400"></i>
+      </button>
+    </div>
+
+    <!-- Replay Button (Bottom right, initially hidden) -->
+    <button id="replayIntroBtn" class="hidden fixed bottom-6 right-6 z-40 btn-outline-glass px-4 py-2 rounded-full text-xs font-mono flex items-center gap-2 bg-black/70 backdrop-blur-md shadow-2xl">
+      <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-amber-400"></i>
+      <span data-i18n="hero_replay">Qayta tomosha qilish</span>
+    </button>
+
+    <!-- ===================================================================
+         PURE KINETIC TYPOGRAPHY (Appears during video playback, NO opaque boxes!)
+         =================================================================== -->
+    <div class="intro-kinetic-container">
+      
+      <!-- STAGE 1: Reveals smoothly around 3.2s - 6.8s while structure rises -->
+      <div id="kineticStage1" class="kinetic-stage">
+        <div class="kinetic-badge-pure">
+          <span class="pulse-indicator"></span>
+          <i data-lucide="layers" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span data-i18n="hero_phase1_badge">01 // VISION &amp; FOUNDATION</span>
+        </div>
+        <h1 class="kinetic-title-pure" data-i18n="hero_phase1_title">
+          <span class="kinetic-line"><span class="kinetic-line-inner">HAR BIR G'ISHTDA —</span></span>
+          <span class="kinetic-line"><span class="kinetic-line-inner text-gold-gradient">KELAJAK POYDEVORI</span></span>
+        </h1>
+        <p class="kinetic-sub-pure" data-i18n="hero_phase1_desc">
+          Er osti poydevoridan tortib eng murakkab monolit temir-beton konstruksiyalargacha.
+        </p>
+      </div>
+
+      <!-- STAGE 2: Reveals at 6.8s - 10.0s when building finishes & freezes -->
+      <div id="kineticStage2" class="kinetic-stage">
+        <div class="kinetic-badge-pure">
+          <span class="pulse-indicator"></span>
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span data-i18n="hero_phase3_badge">02 // GRAND REALIZATION</span>
+        </div>
+        <h1 class="kinetic-title-pure" data-i18n="hero_phase3_title">
+          <span class="kinetic-line"><span class="kinetic-line-inner">MEMAR GRAND RESIDENCE</span></span>
+          <span class="kinetic-line"><span class="kinetic-line-inner text-gold-gradient">MUKAMMAL NATIJA</span></span>
+        </h1>
+        <p class="kinetic-sub-pure" data-i18n="hero_phase3_desc">
+          Poydevordan to kalit topshirishgacha — orzularingizni muhtasham me'moriy haqiqatga aylantiramiz.
+        </p>
+
+        <!-- Unlocked Scroll Down Button -->
+        <div id="scrollUnlockTrigger" class="scroll-unlock-trigger">
+          <button id="scrollDownBtn" class="btn-luxury px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center gap-3 shadow-2xl">
+            <span data-i18n="hero_scroll">Kashf qilish uchun pastga suring</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       3. METRICS & TRUST BAR (Numbers that Speak)
+       =================================================================== -->
+  <section id="metricsBar" class="relative z-30 bg-[#0d0f15] border-y border-white/10 py-12">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/10">
+        
+        <div class="pt-4 md:pt-0">
+          <div class="font-editorial text-4xl sm:text-5xl font-extrabold text-amber-400 mb-1">15+</div>
+          <div class="text-xs sm:text-sm font-mono text-slate-400 uppercase tracking-wider" data-i18n="stats_exp">Yillik Tajriba</div>
+        </div>
+
+        <div class="pt-4 md:pt-0">
+          <div class="font-editorial text-4xl sm:text-5xl font-extrabold text-white mb-1">540K+ <span class="text-sm font-mono text-amber-400">m²</span></div>
+          <div class="text-xs sm:text-sm font-mono text-slate-400 uppercase tracking-wider" data-i18n="stats_area">Barpo Etilgan Maydon</div>
+        </div>
+
+        <div class="pt-4 md:pt-0">
+          <div class="font-editorial text-4xl sm:text-5xl font-extrabold text-amber-400 mb-1">48+</div>
+          <div class="text-xs sm:text-sm font-mono text-slate-400 uppercase tracking-wider" data-i18n="stats_projects">Yirik Obyektlar</div>
+        </div>
+
+        <div class="pt-4 md:pt-0">
+          <div class="font-editorial text-4xl sm:text-5xl font-extrabold text-white mb-1">99.8%</div>
+          <div class="text-xs sm:text-sm font-mono text-slate-400 uppercase tracking-wider" data-i18n="stats_ontime">Muddatida Topshirish</div>
+        </div>
+
+        <div class="col-span-2 md:col-span-1 pt-4 md:pt-0">
+          <div class="font-editorial text-4xl sm:text-5xl font-extrabold text-amber-400 mb-1">9.2 <span class="text-sm font-mono text-white">Ball</span></div>
+          <div class="text-xs sm:text-sm font-mono text-slate-400 uppercase tracking-wider" data-i18n="stats_seismic">Seysmik Bardoshlilik</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       4. ABOUT & ARCHITECTURAL PHILOSOPHY
+       =================================================================== -->
+  <section id="about" class="relative py-24 arch-grid-bg">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left: Text Statement -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-xs font-mono text-amber-400 uppercase tracking-widest mb-6">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span data-i18n="about_badge">BIZNING FALSAFAMIZ</span>
+          </div>
+          
+          <h2 class="font-luxury text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight mb-8" data-i18n="about_title">
+            Biz shunchaki bino qurmaymiz — <span class="text-gold-gradient">shahar qiyofasini va merosni</span> yaratamiz
+          </h2>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-10 font-body" data-i18n="about_text">
+            MEMAR BUILDING GROUP — bu 15 yildan buyon O'zbekiston va Markaziy Osiyo bo'ylab eng murakkab arxitektura durdonalarini hayotga tatbiq etib kelayotgan bosh pudratchi muhandislik konsorsiumidir. Bizning har bir loyihamiz qat'iy xalqaro xavfsizlik, nemis sifat nazorati va estetik nafosat uyg'unligidir.
+          </p>
+
+          <!-- Feature Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="glass-panel p-6 rounded-xl border border-white/10 hover:border-amber-400/40 transition-all">
+              <div class="w-10 h-10 rounded-lg bg-amber-400/10 flex items-center justify-center text-amber-400 mb-4">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-white text-base mb-2" data-i18n="about_feat1_t">Nemis Nazorati</h4>
+              <p class="text-xs text-slate-400 leading-normal" data-i18n="about_feat1_d">Mustaqil xalqaro laboratoriya va muhandislik sinovlari.</p>
+            </div>
+
+            <div class="glass-panel p-6 rounded-xl border border-white/10 hover:border-amber-400/40 transition-all">
+              <div class="w-10 h-10 rounded-lg bg-cyan-400/10 flex items-center justify-center text-cyan-400 mb-4">
+                <i data-lucide="box" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-white text-base mb-2" data-i18n="about_feat2_t">4D BIM Model</h4>
+              <p class="text-xs text-slate-400 leading-normal" data-i18n="about_feat2_d">Raqamli egizak (Digital Twin) orqali to'liq fazoviy nazorat.</p>
+            </div>
+
+            <div class="glass-panel p-6 rounded-xl border border-white/10 hover:border-amber-400/40 transition-all">
+              <div class="w-10 h-10 rounded-lg bg-emerald-400/10 flex items-center justify-center text-emerald-400 mb-4">
+                <i data-lucide="check-circle" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-white text-base mb-2" data-i18n="about_feat3_t">25 Yillik Kafolat</h4>
+              <p class="text-xs text-slate-400 leading-normal" data-i18n="about_feat3_d">M500+ maxsus markali beton va seysmik karkas.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Architectural Visual Card -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-2xl overflow-hidden glass-panel-elevated border border-amber-400/20">
+            <img src="assets/images/projects/project-5.jpg" alt="Engineering Process" class="w-full h-[480px] object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+            
+            <div class="absolute bottom-6 left-6 right-6">
+              <div class="font-mono text-xs text-amber-400 uppercase tracking-widest mb-1">GENERAL CONTRACTOR</div>
+              <h3 class="font-luxury text-2xl font-bold text-white mb-2">Sifatda murosaga o'rin yo'q</h3>
+              <p class="text-xs text-slate-300 leading-relaxed font-body">Har bir loyiha eng so'nggi BIM 4D texnologiyalari yordamida noldan to foydalanishga topshirishgacha boshqariladi.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       5. SIGNATURE PROJECTS PORTFOLIO (Interactive Filters & Blueprint Mode)
+       =================================================================== -->
+  <section id="projects" class="relative py-24 bg-[#090b10] border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Section Header & Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-xs font-mono text-amber-400 uppercase tracking-widest mb-4">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+            <span data-i18n="projects_badge">SARALANGAN LOYIHALAR</span>
+          </div>
+          <h2 class="font-luxury text-3xl sm:text-5xl font-bold tracking-tight text-white" data-i18n="projects_title">
+            Arxitektura <span class="text-gold-gradient">Durdonalarimiz</span>
+          </h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2">
+          <button class="project-filter-btn px-4 py-2 rounded-full text-xs font-mono tracking-wider transition-all bg-amber-400 text-black border border-amber-400 font-bold" data-filter="all" data-i18n="projects_filter_all">
+            Barchasi
+          </button>
+          <button class="project-filter-btn px-4 py-2 rounded-full text-xs font-mono tracking-wider transition-all bg-white/5 text-slate-300 border border-white/10 hover:border-amber-400" data-filter="residential" data-i18n="projects_filter_res">
+            Turar-joy
+          </button>
+          <button class="project-filter-btn px-4 py-2 rounded-full text-xs font-mono tracking-wider transition-all bg-white/5 text-slate-300 border border-white/10 hover:border-amber-400" data-filter="commercial" data-i18n="projects_filter_com">
+            Tijoriy / Ofis
+          </button>
+          <button class="project-filter-btn px-4 py-2 rounded-full text-xs font-mono tracking-wider transition-all bg-white/5 text-slate-300 border border-white/10 hover:border-amber-400" data-filter="villa" data-i18n="projects_filter_vil">
+            Premium Villalar
+          </button>
+        </div>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- CARD 1: Featured Video Hero Building (Apartment Complex) -->
+        <div class="project-item project-card glass-panel border border-white/10" data-category="residential">
+          <div class="relative h-72 overflow-hidden">
+            <img src="assets/images/projects/project-hero-building.jpg" 
+                 data-render="assets/images/projects/project-hero-building.jpg"
+                 data-cad="assets/images/blueprint-floorplan.svg"
+                 alt="Memar Grand Residence" 
+                 class="project-img w-full h-full object-cover">
+            
+            <div class="absolute top-4 left-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/90 text-black text-[10px] font-mono font-bold uppercase tracking-wider">
+                Tugallangan 2026
+              </span>
+            </div>
+
+            <div class="absolute top-4 right-4">
+              <button class="toggle-blueprint-btn bg-black/70 hover:bg-black text-amber-300 px-3 py-1 rounded-full text-xs font-mono flex items-center gap-1.5 border border-amber-400/40 backdrop-blur-md transition-all">
+                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                <span data-i18n="projects_blueprint_btn">CAD Chizma</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+              <span>Toshkent, Mirzo Ulug'bek</span>
+              <span class="text-amber-400">14 Qavat • 18,500 m²</span>
+            </div>
+            <h3 class="font-luxury text-xl font-bold text-white mb-2">Memar Grand Residence</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4 font-body">Sun'iy intellekt va 4D BIM yordamida to'liq loyihalashtirilgan, energiya tejamkor fasad va bolalar maydonchasiga ega premium majmua.</p>
+            
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-500">SEYSMOSTOYKOST: 9.2</span>
+              <a href="#contact" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                <span data-i18n="projects_view_details">Loyiha Pasporti</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: Modern Apartment Tower -->
+        <div class="project-item project-card glass-panel border border-white/10" data-category="residential">
+          <div class="relative h-72 overflow-hidden">
+            <img src="assets/images/projects/project-1.jpg" 
+                 data-render="assets/images/projects/project-1.jpg"
+                 data-cad="assets/images/blueprint-floorplan.svg"
+                 alt="Mirzo Ulugbek Towers" 
+                 class="project-img w-full h-full object-cover">
+            
+            <div class="absolute top-4 left-4">
+              <span class="px-3 py-1 rounded-full bg-amber-400/90 text-black text-[10px] font-mono font-bold uppercase tracking-wider">
+                Qurilmoqda (85%)
+              </span>
+            </div>
+
+            <div class="absolute top-4 right-4">
+              <button class="toggle-blueprint-btn bg-black/70 hover:bg-black text-amber-300 px-3 py-1 rounded-full text-xs font-mono flex items-center gap-1.5 border border-amber-400/40 backdrop-blur-md transition-all">
+                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                <span data-i18n="projects_blueprint_btn">CAD Chizma</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+              <span>Toshkent, Yunusobod</span>
+              <span class="text-amber-400">22 Qavat • 32,000 m²</span>
+            </div>
+            <h3 class="font-luxury text-xl font-bold text-white mb-2">Infinity Sky Residences</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4 font-body">Shahar markazida joylashgan, er osti 3 qavatli avtoturargohi va panoramali oynaviy fasadga ega hashamatli minora.</p>
+            
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-500">SEYSMOSTOYKOST: 9.0</span>
+              <a href="#contact" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                <span data-i18n="projects_view_details">Loyiha Pasporti</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: Commercial Glass Tower -->
+        <div class="project-item project-card glass-panel border border-white/10" data-category="commercial">
+          <div class="relative h-72 overflow-hidden">
+            <img src="assets/images/projects/project-2.jpg" 
+                 data-render="assets/images/projects/project-2.jpg"
+                 data-cad="assets/images/blueprint-floorplan.svg"
+                 alt="Tashkent Financial Plaza" 
+                 class="project-img w-full h-full object-cover">
+            
+            <div class="absolute top-4 left-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/90 text-black text-[10px] font-mono font-bold uppercase tracking-wider">
+                Tugallangan 2025
+              </span>
+            </div>
+
+            <div class="absolute top-4 right-4">
+              <button class="toggle-blueprint-btn bg-black/70 hover:bg-black text-amber-300 px-3 py-1 rounded-full text-xs font-mono flex items-center gap-1.5 border border-amber-400/40 backdrop-blur-md transition-all">
+                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                <span data-i18n="projects_blueprint_btn">CAD Chizma</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+              <span>Toshkent City Blok 8</span>
+              <span class="text-amber-400">28 Qavat • 48,000 m²</span>
+            </div>
+            <h3 class="font-luxury text-xl font-bold text-white mb-2">Memar Financial Tower</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4 font-body">A-toifadagi xalqaro biznes markazi. Schüco fasad tizimi, aqlli liftlar va LEED Gold sertifikatiga ega muhandislik.</p>
+            
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-500">LEED GOLD CERTIFIED</span>
+              <a href="#contact" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                <span data-i18n="projects_view_details">Loyiha Pasporti</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4: Ultra-Luxury Minimalist Villa -->
+        <div class="project-item project-card glass-panel border border-white/10" data-category="villa">
+          <div class="relative h-72 overflow-hidden">
+            <img src="assets/images/projects/project-3.jpg" 
+                 data-render="assets/images/projects/project-3.jpg"
+                 data-cad="assets/images/blueprint-floorplan.svg"
+                 alt="Chimgan Hillside Villa" 
+                 class="project-img w-full h-full object-cover">
+            
+            <div class="absolute top-4 left-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/90 text-black text-[10px] font-mono font-bold uppercase tracking-wider">
+                Eksklyuziv 2025
+              </span>
+            </div>
+
+            <div class="absolute top-4 right-4">
+              <button class="toggle-blueprint-btn bg-black/70 hover:bg-black text-amber-300 px-3 py-1 rounded-full text-xs font-mono flex items-center gap-1.5 border border-amber-400/40 backdrop-blur-md transition-all">
+                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                <span data-i18n="projects_blueprint_btn">CAD Chizma</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+              <span>Bo'stonliq, Chimgan</span>
+              <span class="text-amber-400">3 Qavat • 1,450 m²</span>
+            </div>
+            <h3 class="font-luxury text-xl font-bold text-white mb-2">Villa Seraphim</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4 font-body">Tog' bag'ridagi arxitektura durdonasi. Konsol beton plitalar, cheksiz basseyn (infinity pool) va aqlli uy avtomatlashtiruvi.</p>
+            
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-500">PRIVATE RESIDENCE</span>
+              <a href="#contact" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                <span data-i18n="projects_view_details">Loyiha Pasporti</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 5: Futuristic Cultural Hub -->
+        <div class="project-item project-card glass-panel border border-white/10" data-category="commercial">
+          <div class="relative h-72 overflow-hidden">
+            <img src="assets/images/projects/project-4.jpg" 
+                 data-render="assets/images/projects/project-4.jpg"
+                 data-cad="assets/images/blueprint-floorplan.svg"
+                 alt="Samarkand Congress Center" 
+                 class="project-img w-full h-full object-cover">
+            
+            <div class="absolute top-4 left-4">
+              <span class="px-3 py-1 rounded-full bg-purple-500/90 text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                Parametrik Arxitektura
+              </span>
+            </div>
+
+            <div class="absolute top-4 right-4">
+              <button class="toggle-blueprint-btn bg-black/70 hover:bg-black text-amber-300 px-3 py-1 rounded-full text-xs font-mono flex items-center gap-1.5 border border-amber-400/40 backdrop-blur-md transition-all">
+                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                <span data-i18n="projects_blueprint_btn">CAD Chizma</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+              <span>Samarqand, Silk Road</span>
+              <span class="text-amber-400">Span: 65m • 24,000 m²</span>
+            </div>
+            <h3 class="font-luxury text-xl font-bold text-white mb-2">Samarkand Innovation Hub</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4 font-body">Murakkab egrilikka ega po'lat konstruksiyalar va 3D quyma kompozit panellardan iborat kongress zali.</p>
+            
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-500">SPAN ARCHITECTURE</span>
+              <a href="#contact" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                <span data-i18n="projects_view_details">Loyiha Pasporti</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 6: Interior Masterpiece Lobby -->
+        <div class="project-item project-card glass-panel border border-white/10" data-category="residential">
+          <div class="relative h-72 overflow-hidden">
+            <img src="assets/images/projects/project-6.jpg" 
+                 data-render="assets/images/projects/project-6.jpg"
+                 data-cad="assets/images/blueprint-floorplan.svg"
+                 alt="Grand Atrium & Lobby" 
+                 class="project-img w-full h-full object-cover">
+            
+            <div class="absolute top-4 left-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/90 text-black text-[10px] font-mono font-bold uppercase tracking-wider">
+                Premium Interyer
+              </span>
+            </div>
+
+            <div class="absolute top-4 right-4">
+              <button class="toggle-blueprint-btn bg-black/70 hover:bg-black text-amber-300 px-3 py-1 rounded-full text-xs font-mono flex items-center gap-1.5 border border-amber-400/40 backdrop-blur-md transition-all">
+                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                <span data-i18n="projects_blueprint_btn">CAD Chizma</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+              <span>Toshkent, Mirabad</span>
+              <span class="text-amber-400">Balandlik: 9m Atrium</span>
+            </div>
+            <h3 class="font-luxury text-xl font-bold text-white mb-2">Atrium Grand Lounge</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4 font-body">Italiya marmari, tabiiy eman yog'ochi va akustik gips panellari bilan jihozlangan 5 yulduzli qabulxona zonasi.</p>
+            
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-500">LUXURY FINISHING</span>
+              <a href="#contact" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                <span data-i18n="projects_view_details">Loyiha Pasporti</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       6. INTERACTIVE CONSTRUCTION COST & SCHEDULE ESTIMATOR (Kalkulyator)
+       =================================================================== -->
+  <section id="calculator" class="relative py-24 bg-[#07080b] arch-grid-bg border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-6">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-xs font-mono text-amber-400 uppercase tracking-widest mb-4">
+          <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+          <span data-i18n="calc_badge">SMETA &amp; MUDDAT HISOBI</span>
+        </div>
+        <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-white mb-4" data-i18n="calc_title">
+          Aqlli Qurilish <span class="text-gold-gradient">Kalkulyatori</span>
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base font-body" data-i18n="calc_desc">
+          Obyektingiz parametrlari asosida real vaqt rejimida taxminiy investitsiya qiymati va qurilish grafigini bilib oling.
+        </p>
+      </div>
+
+      <!-- Calculator Board -->
+      <div class="glass-panel-elevated rounded-3xl p-8 sm:p-12 border border-amber-400/20 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Left Controls (Inputs) -->
+          <div class="lg:col-span-7" style="display: flex; flex-direction: column; gap: 2rem;">
+            
+            <!-- 1. Building Type Selector -->
+            <div>
+              <label class="text-xs font-mono text-amber-400 uppercase tracking-wider mb-2" style="display: block;" data-i18n="calc_type_label">
+                1. Obyekt toifasi:
+              </label>
+              <select id="calcType" class="w-full bg-[#11141e] border border-white/15 rounded-xl px-4 py-3 text-white text-sm" style="outline: none;">
+                <option value="residential" data-i18n="calc_type_res">Turar-joy majmuasi (Monolit karkas)</option>
+                <option value="commercial" data-i18n="calc_type_com">Biznes &amp; Savdo markazi (Shisha fasad)</option>
+                <option value="villa" data-i18n="calc_type_vil">Alohida Elite Villa (Konsol arxitektura)</option>
+                <option value="industrial" data-i18n="calc_type_ind">Sanoat / Logistika kompleksi</option>
+              </select>
+            </div>
+
+            <!-- 2. Area Range Slider -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-xs font-mono text-amber-400 uppercase tracking-wider" data-i18n="calc_area_label">
+                  2. Umumiy maydoni:
+                </label>
+                <div class="font-mono text-lg font-bold text-white bg-white/5 px-3 py-1 rounded-lg border border-white/10">
+                  <span id="calcAreaVal">12,500</span> <span class="text-amber-400 text-xs">m²</span>
+                </div>
+              </div>
+              <input type="range" id="calcArea" min="300" max="60000" step="100" value="12500" class="w-full">
+              <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-2">
+                <span>300 m²</span>
+                <span>15,000 m²</span>
+                <span>30,000 m²</span>
+                <span>60,000 m²</span>
+              </div>
+            </div>
+
+            <!-- 3. Quality / Specification Grade -->
+            <div>
+              <label class="text-xs font-mono text-amber-400 uppercase tracking-wider mb-3" style="display: block;" data-i18n="calc_grade_label">
+                3. Qurilish &amp; Pardozlash darajasi:
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10" style="cursor: pointer;">
+                  <input type="radio" name="calcGrade" value="standard">
+                  <div>
+                    <div class="text-xs font-bold text-white" data-i18n="calc_grade_std">Standart</div>
+                    <div class="text-[10px] text-slate-400">Comfort+</div>
+                  </div>
+                </label>
+
+                <label class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-amber-400/40" style="cursor: pointer;">
+                  <input type="radio" name="calcGrade" value="business" checked>
+                  <div>
+                    <div class="text-xs font-bold text-amber-400" data-i18n="calc_grade_biz">Biznes</div>
+                    <div class="text-[10px] text-slate-400">Business Class</div>
+                  </div>
+                </label>
+
+                <label class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10" style="cursor: pointer;">
+                  <input type="radio" name="calcGrade" value="prestige">
+                  <div>
+                    <div class="text-xs font-bold text-white" data-i18n="calc_grade_prm">Prestige</div>
+                    <div class="text-[10px] text-slate-400">Ultra Luxury</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right: Dynamic Results Card -->
+          <div class="lg:col-span-5 bg-[#090b10] border border-amber-400/30 rounded-2xl p-8 relative overflow-hidden">
+            <div class="text-xs font-mono text-slate-400 uppercase tracking-widest mb-1" data-i18n="calc_est_cost">
+              Taxminiy umumiy byudjet:
+            </div>
+            
+            <div id="calcResultUSD" class="font-editorial text-4xl sm:text-5xl font-black text-amber-400 tracking-tight mb-1">
+              $13,593,750
+            </div>
+            <div id="calcResultUZS" class="font-mono text-sm text-slate-400 mb-8 pb-6 border-b border-white/10">
+              ≈ 174.68 mlrd so'm
+            </div>
+
+            <!-- Schedule & BIM timeline breakdown -->
+            <div class="grid grid-cols-2 gap-4 mb-8">
+              <div class="p-3 bg-white/5 rounded-xl border border-white/5">
+                <div class="text-[11px] font-mono text-slate-400 mb-1" data-i18n="calc_est_timeline">Qurilish muddati:</div>
+                <div id="calcResultTimeline" class="font-editorial text-xl font-bold text-white">27 oy</div>
+              </div>
+              <div class="p-3 bg-white/5 rounded-xl border border-white/5">
+                <div class="text-[11px] font-mono text-slate-400 mb-1" data-i18n="calc_est_bim">BIM Loyihalash:</div>
+                <div id="calcResultBim" class="font-editorial text-xl font-bold text-cyan-400">22 hafta</div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <a href="#contact" class="w-full btn-luxury py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-xl">
+                <i data-lucide="file-check" class="w-4 h-4"></i>
+                <span data-i18n="calc_btn_consult">Muhandis Maslahatini Olish</span>
+              </a>
+              <button onclick="window.print()" class="w-full btn-outline-glass py-2.5 rounded-xl text-xs font-mono flex items-center justify-center gap-2">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span data-i18n="calc_btn_download">Taklifni Saqlash (PDF)</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       7. 24/7 LIVE CONSTRUCTION WEBCAM SIMULATOR
+       =================================================================== -->
+  <section id="liveCam" class="relative py-24 bg-[#0d0f15] border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-xs font-mono text-red-400 uppercase tracking-widest mb-4">
+            <span class="live-indicator"></span>
+            <span data-i18n="cam_badge">SHAFFOF NAZORAT 24/7</span>
+          </div>
+          <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-white" data-i18n="cam_title">
+            Jonli Qurilish <span class="text-gold-gradient">Kamerasi</span>
+          </h2>
+        </div>
+
+        <!-- Camera Switcher Buttons -->
+        <div class="flex flex-wrap gap-2">
+          <button class="cam-select-btn px-4 py-2 rounded-xl text-xs font-mono border border-amber-400 text-amber-400 bg-white/10 transition-all" data-site="site1" data-i18n="cam_loc1">
+            Toshkent City Blok 8
+          </button>
+          <button class="cam-select-btn px-4 py-2 rounded-xl text-xs font-mono border border-white/10 text-slate-300 hover:border-amber-400 transition-all" data-site="site2" data-i18n="cam_loc2">
+            Mirzo Ulug'bek Park
+          </button>
+          <button class="cam-select-btn px-4 py-2 rounded-xl text-xs font-mono border border-white/10 text-slate-300 hover:border-amber-400 transition-all" data-site="site3" data-i18n="cam_loc3">
+            Samarqand Silk Road
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Stream View Container -->
+      <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-black">
+        <div id="camStreamView" class="w-full h-[520px] bg-cover bg-center transition-all duration-700 relative" style="background-image: url('assets/images/projects/project-hero-building.jpg');">
+          
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/60 pointer-events-none"></div>
+
+          <!-- Top HUD of Stream -->
+          <div class="absolute top-6 left-6 right-6 flex items-center justify-between text-xs font-mono">
+            <div class="flex items-center gap-3 bg-black/70 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-white/10">
+              <span class="live-indicator"></span>
+              <span id="camLocationTag" class="text-white font-bold">Toshkent City Blok 8 (Tower A)</span>
+              <span class="text-amber-400">CAM-01 [4K ULTRA-HD]</span>
+            </div>
+
+            <div id="liveCamTimestamp" class="bg-black/70 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-white/10 text-emerald-400">
+              REC ● 2026-09-23 05:00:00 UTC+5
+            </div>
+          </div>
+
+          <!-- Bottom Telemetry Stats Bar -->
+          <div class="absolute bottom-6 left-6 right-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
+            <div class="bg-black/75 backdrop-blur-md p-3 rounded-xl border border-white/10 text-slate-300 flex items-center gap-3">
+              <i data-lucide="activity" class="w-4 h-4 text-amber-400"></i>
+              <span id="camCraneVal" data-i18n="cam_crane">Kranlar holati: 4/4 FAOL</span>
+            </div>
+
+            <div class="bg-black/75 backdrop-blur-md p-3 rounded-xl border border-white/10 text-slate-300 flex items-center gap-3">
+              <i data-lucide="users" class="w-4 h-4 text-cyan-400"></i>
+              <span data-i18n="cam_workers">Maydondagi xodimlar: 142 nafar</span>
+            </div>
+
+            <div class="bg-black/75 backdrop-blur-md p-3 rounded-xl border border-white/10 text-slate-300 flex items-center gap-3">
+              <i data-lucide="cloud-sun" class="w-4 h-4 text-emerald-400"></i>
+              <span data-i18n="cam_weather">Ob-havo: 24°C, Shamol 3 m/s</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       8. ENGINEERING & TECHNOLOGICAL EXCELLENCE
+       =================================================================== -->
+  <section id="technologies" class="relative py-24 bg-[#07080b] arch-grid-bg border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-xs font-mono text-amber-400 uppercase tracking-widest mb-4">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+          <span data-i18n="tech_badge">TEXNOLOGIK AFZALLIK</span>
+        </div>
+        <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-white mb-4" data-i18n="tech_title">
+          Nega Aynan <span class="text-gold-gradient">MEMAR Build?</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="glass-panel p-8 rounded-2xl border border-white/10">
+          <div class="w-14 h-14 rounded-2xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-6">
+            <i data-lucide="scan" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-luxury text-xl font-bold text-white mb-3" data-i18n="tech_1_t">LiDAR &amp; Geodeziya</h3>
+          <p class="text-sm text-slate-400 leading-relaxed font-body" data-i18n="tech_1_d">
+            Qurilishdan oldin 1 mm aniqlikdagi lazer skanerlash orqali yer relefi to'liq o'rganiladi va poydevor deformatsiyasi xavfi bartaraf etiladi.
+          </p>
+        </div>
+
+        <div class="glass-panel p-8 rounded-2xl border border-white/10">
+          <div class="w-14 h-14 rounded-2xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center text-cyan-400 mb-6">
+            <i data-lucide="shield-alert" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-luxury text-xl font-bold text-white mb-3" data-i18n="tech_2_t">Seysmik 9.0+ Izolyatorlar</h3>
+          <p class="text-sm text-slate-400 leading-relaxed font-body" data-i18n="tech_2_d">
+            Yaponiya texnologiyasi asosidagi rezina-metall tayanchlar zilzila tebranishlarini 85% ga so'ndirib, bino xavfsizligini ta'minlaydi.
+          </p>
+        </div>
+
+        <div class="glass-panel p-8 rounded-2xl border border-white/10">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-400/10 border border-emerald-400/20 flex items-center justify-center text-emerald-400 mb-6">
+            <i data-lucide="leaf" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-luxury text-xl font-bold text-white mb-3" data-i18n="tech_3_t">LEED Yashil Energiya</h3>
+          <p class="text-sm text-slate-400 leading-relaxed font-body" data-i18n="tech_3_d">
+            Quyosh panellari va energiya tejovchi fasad tizimlari bino ekspluatatsiyasidagi kommunal xarajatlarni 40% tejaydi.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       9. CONTACT & CONSULTATION BOOKING
+       =================================================================== -->
+  <section id="contact" class="relative py-24 sm:py-32 bg-[#090b10] border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Left: Office Info -->
+        <div class="lg:col-span-5" style="display: flex; flex-direction: column; gap: 2rem;">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-xs font-mono text-amber-400 uppercase tracking-widest mb-4">
+              <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+              <span data-i18n="contact_badge">HAMKORLIKNI BOSHLANG</span>
+            </div>
+            <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-white leading-tight mb-4" data-i18n="contact_title">
+              Yangi Loyihangizni <span class="text-gold-gradient">Muhokama Qilamiz</span>
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base font-body" data-i18n="contact_desc">
+              Bosh muhandisimiz va yetakchi arxitektorimiz bilan bepul 30 daqiqalik konsultatsiya tayinlang.
+            </p>
+          </div>
+
+          <!-- Contact Details Cards -->
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="glass-panel p-4 rounded-xl border border-white/10 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-amber-400/10 flex items-center justify-center text-amber-400 shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-[11px] font-mono text-slate-500 uppercase">Bosh Ofis Manzili</div>
+                <div class="text-sm font-semibold text-white" data-i18n="contact_address">
+                  Toshkent sh., Mirzo Ulug'bek tumani, Mustaqillik shoh ko'chasi 88A, Memar Tower
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel p-4 rounded-xl border border-white/10 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-amber-400/10 flex items-center justify-center text-amber-400 shrink-0">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-[11px] font-mono text-slate-500 uppercase">Tezkor Bog'lanish</div>
+                <a href="tel:+998712008800" class="text-sm font-semibold text-amber-400" data-i18n="contact_phone_val">
+                  +998 71 200 88 00
+                </a>
+              </div>
+            </div>
+
+            <div class="glass-panel p-4 rounded-xl border border-white/10 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-amber-400/10 flex items-center justify-center text-amber-400 shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-[11px] font-mono text-slate-500 uppercase">Rasmiy Elektron Pochta</div>
+                <a href="mailto:info@memar-group.uz" class="text-sm font-semibold text-white" data-i18n="contact_email_val">
+                  info@memar-group.uz
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Consultation Form -->
+        <div class="lg:col-span-7">
+          <form id="consultationForm" class="glass-panel-elevated p-8 sm:p-10 rounded-3xl border border-white/10" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <h3 class="font-luxury text-2xl font-bold text-white mb-2">Konsultatsiya Tayinlash</h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2" style="display: block;" data-i18n="form_name">
+                  Ismingiz yoki Kompaniya
+                </label>
+                <input type="text" required placeholder="Masalan: Sardor Aliyev" data-i18n-ph="form_name" class="w-full bg-[#11141e] border border-white/15 rounded-xl px-4 py-3 text-white text-sm">
+              </div>
+
+              <div>
+                <label class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2" style="display: block;" data-i18n="form_phone">
+                  Telefon Raqam
+                </label>
+                <input type="tel" required placeholder="+998 90 123 45 67" data-i18n-ph="form_phone" class="w-full bg-[#11141e] border border-white/15 rounded-xl px-4 py-3 text-white text-sm">
+              </div>
+            </div>
+
+            <div>
+              <label class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2" style="display: block;" data-i18n="form_type">
+                Loyiha Turi
+              </label>
+              <select class="w-full bg-[#11141e] border border-white/15 rounded-xl px-4 py-3 text-white text-sm">
+                <option>Ko'p qavatli turar-joy majmuasi</option>
+                <option>Biznes va savdo markazi</option>
+                <option>Individual hashamatli villa</option>
+                <option>Mehmonxona yoki kurort majmuasi</option>
+                <option>Sanoat yoki logistika obyekti</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2" style="display: block;" data-i18n="form_msg">
+                Loyiha Haqida Qisqacha
+              </label>
+              <textarea rows="4" placeholder="Maydon hajmi, hudud, muddat va maxsus talablaringiz..." data-i18n-ph="form_msg" class="w-full bg-[#11141e] border border-white/15 rounded-xl px-4 py-3 text-white text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full btn-luxury py-4 rounded-xl text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-2xl">
+              <span data-i18n="form_submit">Arizani Yuborish</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       10. FOOTER
+       =================================================================== -->
+  <footer class="bg-[#050608] border-t border-white/10 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-6">
+            <img src="assets/images/memar-logo.png" alt="MEMAR BUILDING GROUP" class="w-12 h-12 rounded-full border border-emerald-500/40 shadow-xl">
+            <div>
+              <span class="font-luxury font-black text-xl tracking-widest text-white block leading-none">MEMAR</span>
+              <span class="font-mono text-[9px] tracking-[0.22em] text-emerald-400 uppercase font-semibold">BUILDING GROUP</span>
+            </div>
+          </div>
+          <p class="text-slate-400 text-sm max-w-sm mb-6 font-body leading-relaxed">
+            Kelajak shahar me'morchiligini yaratuvchi yetakchi qurilish va muhandislik konsorsiumi. Litsenziya № ARX-2024-9982.
+          </p>
+          <div class="font-mono text-xs text-slate-500">
+            Toshkent • Samarqand • Buxoro • Dubai
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs text-amber-400 uppercase tracking-widest mb-4">Navigatsiya</h4>
+          <ul style="display: flex; flex-direction: column; gap: 0.5rem;" class="text-sm text-slate-400 font-body">
+            <li><a href="#about" class="hover:text-white transition-colors">Biz haqimizda</a></li>
+            <li><a href="#projects" class="hover:text-white transition-colors">Loyihalar portfeli</a></li>
+            <li><a href="#calculator" class="hover:text-white transition-colors">Smeta kalkulyatori</a></li>
+            <li><a href="#liveCam" class="hover:text-white transition-colors">Jonli monitoring</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs text-amber-400 uppercase tracking-widest mb-4">Ijtimoiy Tarmoqlar</h4>
+          <ul style="display: flex; flex-direction: column; gap: 0.5rem;" class="text-sm text-slate-400 font-body">
+            <li><a href="https://t.me" target="_blank" class="hover:text-amber-400 transition-colors flex items-center gap-2"><i data-lucide="send" class="w-3.5 h-3.5"></i> Telegram</a></li>
+            <li><a href="https://instagram.com" target="_blank" class="hover:text-amber-400 transition-colors flex items-center gap-2"><i data-lucide="instagram" class="w-3.5 h-3.5"></i> Instagram</a></li>
+            <li><a href="https://linkedin.com" target="_blank" class="hover:text-amber-400 transition-colors flex items-center gap-2"><i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn</a></li>
+            <li><a href="https://youtube.com" target="_blank" class="hover:text-amber-400 transition-colors flex items-center gap-2"><i data-lucide="youtube" class="w-3.5 h-3.5"></i> YouTube</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-slate-500 gap-4">
+        <div>
+          &copy; 2026 MEMAR BUILDING GROUP. Barcha huquqlar himoyalangan.
+        </div>
+        <div class="flex items-center gap-6">
+          <span>Maxfiylik siyosati</span>
+          <span>Foydalanish shartlari</span>
+          <span>BIM sertifikatlari</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FORM SUCCESS MODAL -->
+  <div id="formSuccessModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-panel-elevated max-w-md w-full p-8 rounded-3xl border border-amber-400/40 text-center relative">
+      <div class="w-16 h-16 rounded-full bg-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-6">
+        <i data-lucide="check" class="w-8 h-8"></i>
+      </div>
+      <h3 class="font-luxury text-2xl font-bold text-white mb-2">Arizangiz Qabul Qilindi!</h3>
+      <p class="text-sm text-slate-300 font-body mb-6">
+        Bosh muhandisimiz va arxitektura bo'limi boshlig'i 15 daqiqa ichida siz bilan bog'lanadi.
+      </p>
+      <button id="closeSuccessModal" class="btn-luxury px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider mx-auto">
+        Tushunarli
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/translations.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- Background Emerald Gradient -->
+    <radialGradient id="bgEmerald" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#007a3e" />
+      <stop offset="70%" stop-color="#00552b" />
+      <stop offset="100%" stop-color="#00381c" />
+    </radialGradient>
+
+    <!-- Subtle Gold Rim Glow -->
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- Emblem White/Luminous Gradient -->
+    <linearGradient id="emblemWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Circular Emblem Background -->
+  <circle cx="300" cy="300" r="285" fill="url(#bgEmerald)" />
+  <circle cx="300" cy="300" r="283" fill="none" stroke="url(#goldRim)" stroke-width="2.5" />
+
+  <!-- 2. Architectural Muqarnas / Geometric Dome Vault Emblem -->
+  <g id="architectural-crest" fill="url(#emblemWhite)">
+    <!-- Top Apex Diamond -->
+    <polygon points="300,135 314,152 300,169 286,152" />
+
+    <!-- Upper Tier Left/Right Triangles & Quadrilaterals -->
+    <!-- Center Top Shield -->
+    <polygon points="300,175 320,195 300,215 280,195" />
+
+    <!-- Symmetric Tier 1 -->
+    <!-- Left 1 -->
+    <polygon points="278,160 256,182 270,196 292,174" />
+    <!-- Right 1 -->
+    <polygon points="322,160 308,174 330,196 344,182" />
+
+    <!-- Left 2 (Wing) -->
+    <polygon points="250,188 226,206 244,222 268,204" />
+    <!-- Right 2 (Wing) -->
+    <polygon points="350,188 332,204 356,222 374,206" />
+
+    <!-- Top Wing Caps -->
+    <polygon points="236,170 248,170 248,186 230,186" />
+    <polygon points="364,170 370,186 352,186 352,170" />
+
+    <!-- Middle Tier Interlocking Vault Facets -->
+    <!-- Central Heart M nexus -->
+    <polygon points="300,222 324,246 312,258 300,246 288,258 276,246" />
+
+    <!-- Inner Left M-wing -->
+    <polygon points="272,212 284,224 266,242 248,228" />
+    <!-- Inner Right M-wing -->
+    <polygon points="328,212 352,228 334,242 316,224" />
+
+    <!-- Middle Outer Left Facet -->
+    <polygon points="242,234 260,248 244,264 224,250" />
+    <!-- Middle Outer Right Facet -->
+    <polygon points="358,234 376,250 356,264 340,248" />
+
+    <!-- Lower Tier - Base Arch Brackets -->
+    <!-- Left Base Bracket -->
+    <polygon points="218,256 236,270 200,286 182,286 196,268" />
+    <!-- Right Base Bracket -->
+    <polygon points="382,256 404,268 418,286 400,286 364,270" />
+
+    <!-- Bottom Center Arch Pillars -->
+    <!-- Left Inner Pillar -->
+    <polygon points="278,252 294,268 282,282 264,266" />
+    <!-- Right Inner Pillar -->
+    <polygon points="322,252 336,266 318,282 306,268" />
+
+    <!-- Bottom Stepped Vault Base -->
+    <polygon points="258,272 272,286 248,286 238,276" />
+    <polygon points="342,272 362,276 352,286 328,286" />
+  </g>
+
+  <!-- 3. MEMAR Custom Stylized Architectural Typography -->
+  <g fill="#ffffff" id="brand-text">
+    <!-- M -->
+    <path d="M 108 385 L 108 318 L 132 318 L 152 360 L 172 318 L 196 318 L 196 385 L 174 385 L 174 348 L 158 382 L 146 382 L 130 348 L 130 385 Z" />
+
+    <!-- E -->
+    <path d="M 214 385 L 214 318 L 274 318 L 274 336 L 236 336 L 236 344 L 268 344 L 268 360 L 236 360 L 236 367 L 276 367 L 276 385 Z" />
+
+    <!-- M -->
+    <path d="M 294 385 L 294 318 L 318 318 L 338 360 L 358 318 L 382 318 L 382 385 L 360 385 L 360 348 L 344 382 L 332 382 L 316 348 L 316 385 Z" />
+
+    <!-- A (Architectural Chevron Arch - No crossbar, exactly like MEMAR logo) -->
+    <path d="M 400 385 L 426 318 L 452 318 L 478 385 L 454 385 L 439 344 L 424 385 Z" />
+
+    <!-- R (Architectural Curved Loop with Open Modern Leg) -->
+    <path d="M 496 385 L 496 318 L 544 318 C 564 318 576 328 576 344 C 576 358 566 366 548 368 L 578 385 L 552 385 L 526 369 L 518 369 L 518 385 Z M 518 334 L 518 353 L 540 353 C 550 353 555 349 555 343 C 555 338 550 334 540 334 Z" />
+  </g>
+
+  <!-- 4. Subtitle: BUILDING GROUP -->
+  <text x="300" y="422"
+        font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
+        font-size="24"
+        font-weight="600"
+        fill="#ffffff"
+        letter-spacing="0.34em"
+        text-anchor="middle">BUILDING GROUP</text>
+</svg>
